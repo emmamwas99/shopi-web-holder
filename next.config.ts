@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs/config";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -38,7 +37,6 @@ const toWsOrigin = (value: string): string =>
 
 const connectSrc = [
   "'self'",
-  toOrigin(process.env.NEXT_PUBLIC_SENTRY_DSN || ""),
   toOrigin(apiUrl),
   toWsOrigin(apiUrl), // Socket.IO + any WS endpoint on the API origin
   toOrigin(wsUrl),
@@ -401,9 +399,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  org: "shopi-h0",
-  project: "shopi-web",
-  authToken: process.env.SENTRY_AUTH_TOKEN,
-  silent: !process.env.CI,
-});
+export default nextConfig;
