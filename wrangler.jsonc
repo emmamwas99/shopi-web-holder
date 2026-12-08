@@ -1,0 +1,40 @@
+// Cloudflare Workers config for the web app (OpenNext). See docs/cloudflare-hosting.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shopi-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference, used by OpenNext for background revalidation.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "shopi-web"
+    }
+  ],
+  "r2_buckets": [
+    {
+      // Create once: npx wrangler r2 bucket create shopi-web-opennext-cache
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "shopi-web-opennext-cache"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }
+  ],
+  // Server-side runtime vars. NEXT_PUBLIC_* values are baked in at build time
+  // from .env.cloudflare instead (see the cf:build script).
+  "vars": {
+    "FRONTEND_URL": "https://www.shopi.co.ke"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,6 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { publicAsset } from "@/lib/publicAsset";
 import { siteConfig } from "@/config/site";
 
 /**
@@ -42,7 +41,7 @@ export async function tiktokToolOgImage(card: {
   icon: keyof typeof ICONS;
   savedAs: string;
 }) {
-  const badge = await readFile(join(process.cwd(), "public/assets/shopi-logo.png"));
+  const badge = await publicAsset("assets/shopi-logo.png");
   const logoSrc = `data:image/png;base64,${badge.toString("base64")}`;
 
   return new ImageResponse(

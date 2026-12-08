@@ -78,7 +78,6 @@ export function ManagedPostPage({ lang, contentId }: { lang: string; contentId: 
   const live = isLivePost(post);
   const hidden = isHidden(post);
   const boosted = runningBoost(post);
-  // Boosting hidden until launch — see features/billing/flags.ts.
   const canBoost = BOOSTS_FOR_SALE && live;
   const busy = actions.busy;
 

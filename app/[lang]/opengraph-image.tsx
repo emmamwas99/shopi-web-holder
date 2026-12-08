@@ -1,6 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { publicAsset } from "@/lib/publicAsset";
 import { isValidLocale, type Locale } from "@/i18n/config";
 import { ogJpegResponse } from "@/lib/og-image";
 
@@ -100,7 +99,7 @@ const PHONE = { width: 260, height: 540, pad: 9 };
 const SCREEN = { width: PHONE.width - PHONE.pad * 2, height: PHONE.height - PHONE.pad * 2 };
 
 async function publicFile(path: string) {
-  return readFile(join(process.cwd(), "public", path));
+  return publicAsset(path);
 }
 
 async function dataUri(path: string, mime: string) {

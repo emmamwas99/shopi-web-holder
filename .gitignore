@@ -43,3 +43,8 @@ next-env.d.ts
 # GraphQL codegen — shared types + all per-feature generated files
 graphql/generated/
 features/**/graphql/generated.ts
+
+# Cloudflare (OpenNext) build output
+.open-next
+.wrangler
+.dev.vars*

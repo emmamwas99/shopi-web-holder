@@ -1071,7 +1071,6 @@ export function ContentDetail({
   // isMyContent is resolved server-side — authoritative, no client-side ID comparison
   const isOwnPost = post.isMyContent ?? false;
   const ownerBoost =
-    // Boosting hidden until launch — see features/billing/flags.ts.
     BOOSTS_FOR_SALE && isOwnPost && resolvedContentId ? (
       <OwnerBoostCard
         post={{
