@@ -372,7 +372,6 @@ export function ProfileMenu({
           label="Edit profile"
           href={settingsSubPageHref(lang, "/profile/edit")}
         />
-        {/* Boosting hidden until launch — see features/billing/flags.ts. */}
         {BOOSTS_FOR_SALE && (
           <MenuRow
             icon={Receipt}

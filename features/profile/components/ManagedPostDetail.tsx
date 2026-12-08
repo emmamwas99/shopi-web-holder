@@ -179,8 +179,7 @@ export function ManagedPostDetail({
 
 function BoostCard({ post, onBoost }: { post: ManagedPost; onBoost: () => void }) {
   const boosted = runningBoost(post);
-  // Boosting hidden until launch (features/billing/flags.ts): a running boost
-  // still shows, without the buy / add-time action.
+  // Keep showing an existing boost if purchases are disabled again.
   if (!BOOSTS_FOR_SALE) {
     if (!boosted) return null;
     return (

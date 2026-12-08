@@ -1,6 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { publicAsset } from "@/lib/publicAsset";
 import { siteConfig } from "@/config/site";
 import { getArticle, getCategory, type Article } from "@/lib/articles";
 import { ogJpegResponse } from "@/lib/og-image";
@@ -25,7 +24,7 @@ const KICKER: Partial<Record<Article["intent"], string>> = {
 };
 
 async function publicFile(path: string) {
-  return readFile(join(process.cwd(), "public", path));
+  return publicAsset(path);
 }
 
 /** The featured photo, cropped to the card's photo column. Null on any failure. */

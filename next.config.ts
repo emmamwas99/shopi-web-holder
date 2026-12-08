@@ -169,9 +169,17 @@ const securityHeaders = [
   },
 ];
 
+// Set by `bun run cf:build`. The Cloudflare Workers build can't bundle native
+// addons, so sharp is swapped for a stub that throws (callers fall back).
+const isCloudflareBuild = process.env.CLOUDFLARE_BUILD === "1";
+
 const nextConfig: NextConfig = {
   /* config options here */
   devIndicators: false,
+
+  ...(isCloudflareBuild && {
+    turbopack: { resolveAlias: { sharp: "./lib/sharp-unavailable.ts" } },
+  }),
 
   experimental: {
     agentUpgrade: "security",
